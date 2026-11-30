@@ -807,7 +807,9 @@ Create TABLE Lugar.Tipo_paquete (
 	idtipopaquete int not null identity(1,1),
 	constraint PK_Tipo_Paquete primary key (idtipopaquete),
 	nombre varchar(50) not null,
-	constraint UQ_nombre
+	constraint UQ_nombre_tipo_paquete UNIQUE (nombre),
+	descripcion varchar(max),
+	fecha_registro datetime default getdate()
 );
-print 'Tabla Lugar.Tipo_paquete Creada'
+print 'Tabla Lugar.Tipo_paquete Creada';
 go
